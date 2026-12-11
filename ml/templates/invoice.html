@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<body>
+  <h1>TAX INVOICE</h1>
+  <p><strong>{{ fields.vendor }}</strong><br>GSTIN: {{ fields.vendor_gstin }}</p>
+  <p>Invoice No: {{ fields.invoice_number }}<br>Invoice Date: {{ fields.invoice_date }}</p>
+  <p>Bill To: {{ fields.customer }}<br>Customer GSTIN: {{ fields.customer_gstin }}</p>
+  <table>
+    <thead><tr><th>Description</th><th>HSN</th><th>Qty</th><th>Unit Price</th><th>Amount</th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr><td>{{ item.description }}</td><td>{{ item.hsn_sac }}</td><td>{{ item.quantity }}</td><td>{{ item.unit_price }}</td><td>{{ item.amount }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p>Subtotal: ₹{{ fields.subtotal }}<br>
+    {% if 'igst' in fields %}IGST (18%): ₹{{ fields.igst }}<br>
+    {% else %}CGST (9%): ₹{{ fields.cgst }}<br>SGST (9%): ₹{{ fields.sgst }}<br>{% endif %}
+    Total Tax: ₹{{ fields.tax }}<br><strong>Grand Total: ₹{{ fields.total }}</strong>
+  </p>
+  <small>Synthetic sample · no commercial value</small>
+</body>
+</html>

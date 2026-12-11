@@ -1,0 +1,119 @@
+name: docintel
+
+x-backend: &backend
+  build:
+    context: ./backend
+    target: app
+  environment: &backend-env
+    DOCINTEL_DB_HOST: db
+    POSTGRES_USER: ${POSTGRES_USER:-docintel}
+    POSTGRES_DB: ${POSTGRES_DB:-docintel}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    DOCINTEL_REDIS_URL: redis://redis:6379/0
+    DOCINTEL_STORAGE_DIR: /data/storage
+    DOCINTEL_MAX_UPLOAD_BYTES: ${DOCINTEL_MAX_UPLOAD_BYTES:-26214400}
+    DOCINTEL_MAX_BATCH_BYTES: ${DOCINTEL_MAX_BATCH_BYTES:-104857600}
+    DOCINTEL_MAX_BATCH_FILES: ${DOCINTEL_MAX_BATCH_FILES:-20}
+    DOCINTEL_REVIEW_CONFIDENCE_THRESHOLD: ${DOCINTEL_REVIEW_CONFIDENCE_THRESHOLD:-0.80}
+    DOCINTEL_OCR_PROFILE: ${DOCINTEL_OCR_PROFILE:-auto}
+    DOCINTEL_LOG_LEVEL: ${DOCINTEL_LOG_LEVEL:-INFO}
+
+x-app-dependencies: &app-dependencies
+  migrate:
+    condition: service_completed_successfully
+  redis:
+    condition: service_healthy
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-docintel}
+      POSTGRES_DB: ${POSTGRES_DB:-docintel}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  migrate:
+    <<: *backend
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["alembic", "upgrade", "head"]
+
+  api:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      DOCINTEL_JWT_SECRET: ${DOCINTEL_JWT_SECRET:?Set DOCINTEL_JWT_SECRET in .env}
+      DOCINTEL_JWT_MINUTES: ${DOCINTEL_JWT_MINUTES:-60}
+    depends_on: *app-dependencies
+    volumes:
+      - document_storage:/data/storage
+    ports:
+      - "127.0.0.1:${DOCINTEL_API_PORT:-8000}:8000"
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+  worker:
+    <<: *backend
+    build:
+      context: ./backend
+      target: worker
+    environment:
+      <<: *backend-env
+      DOCINTEL_EMBEDDING_MODEL: ${DOCINTEL_EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      DOCINTEL_EMBEDDING_LOCAL_ONLY: ${DOCINTEL_EMBEDDING_LOCAL_ONLY:-false}
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    depends_on: *app-dependencies
+    volumes:
+      - document_storage:/data/storage
+      - paddle_cache:/home/docintel/.paddlex
+      - embedding_cache:/home/docintel/.cache/huggingface
+    command: ["celery", "-A", "app.workers.celery_app:celery", "worker", "--concurrency=1"]
+    restart: unless-stopped
+
+  scheduler:
+    <<: *backend
+    depends_on: *app-dependencies
+    command: ["celery", "-A", "app.workers.celery_app:celery", "beat", "--schedule", "/tmp/docintel-beat"]
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${DOCINTEL_WEB_PORT:-5173}:80"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  document_storage:
+  paddle_cache:
+  embedding_cache:

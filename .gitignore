@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+node_modules/
+dist/
+data/storage/
+data/datasets/
+ml/artifacts/
+frontend/playwright-report/
+frontend/test-results/
+celerybeat-schedule*
+/docs/

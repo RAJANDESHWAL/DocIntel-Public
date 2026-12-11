@@ -1,0 +1,288 @@
+[
+  {
+    "file": "invoice-0001.pdf",
+    "document_type": "invoice",
+    "fields": {
+      "vendor": "Choudhury Desk Supply",
+      "vendor_gstin": "27EXDCV0433X1Z7",
+      "invoice_number": "INV-0001",
+      "invoice_date": "2025-11-23",
+      "subtotal": "6930.40",
+      "tax": "1247.48",
+      "total": "8177.88",
+      "customer": "Chahal Office Studio",
+      "customer_gstin": "27CGHCQ9600T1Z6",
+      "cgst": "623.74",
+      "sgst": "623.74"
+    },
+    "line_items": [
+      {
+        "description": "Desk organizer",
+        "hsn_sac": "392610",
+        "quantity": 2,
+        "unit_price": "610.13",
+        "amount": "1220.26",
+        "tax_rate": "18.00",
+        "tax_amount": "219.65"
+      },
+      {
+        "description": "Document tray",
+        "hsn_sac": "392610",
+        "quantity": 2,
+        "unit_price": "1955.61",
+        "amount": "3911.22",
+        "tax_rate": "18.00",
+        "tax_amount": "704.02"
+      },
+      {
+        "description": "USB cable",
+        "hsn_sac": "854442",
+        "quantity": 1,
+        "unit_price": "1798.92",
+        "amount": "1798.92",
+        "tax_rate": "18.00",
+        "tax_amount": "323.81"
+      }
+    ]
+  },
+  {
+    "file": "receipt-0002.pdf",
+    "document_type": "receipt",
+    "fields": {
+      "vendor": "Bala Desk Supply",
+      "vendor_gstin": "27HOSCI8386Z1ZO",
+      "receipt_number": "RCT-0002",
+      "receipt_date": "2025-11-06",
+      "subtotal": "3400.75",
+      "tax": "612.14",
+      "total": "4012.89",
+      "cgst": "306.07",
+      "sgst": "306.07"
+    },
+    "line_items": [
+      {
+        "description": "Desk organizer",
+        "hsn_sac": "392610",
+        "quantity": 1,
+        "unit_price": "103.11",
+        "amount": "103.11",
+        "tax_rate": "18.00",
+        "tax_amount": "18.56"
+      },
+      {
+        "description": "Notebook stand",
+        "hsn_sac": "761699",
+        "quantity": 1,
+        "unit_price": "598.14",
+        "amount": "598.14",
+        "tax_rate": "18.00",
+        "tax_amount": "107.67"
+      },
+      {
+        "description": "USB cable",
+        "hsn_sac": "854442",
+        "quantity": 2,
+        "unit_price": "1349.75",
+        "amount": "2699.50",
+        "tax_rate": "18.00",
+        "tax_amount": "485.91"
+      }
+    ]
+  },
+  {
+    "file": "invoice-0003.scanned.pdf",
+    "document_type": "invoice",
+    "fields": {
+      "vendor": "Ahuja Desk Supply",
+      "vendor_gstin": "27EGYCK2654D1ZQ",
+      "invoice_number": "INV-0003",
+      "invoice_date": "2024-03-13",
+      "subtotal": "11800.14",
+      "tax": "2124.03",
+      "total": "13924.17",
+      "customer": "Rai Office Studio",
+      "customer_gstin": "29IZBCX1559O1Z0",
+      "igst": "2124.03"
+    },
+    "line_items": [
+      {
+        "description": "Desk organizer",
+        "hsn_sac": "392610",
+        "quantity": 5,
+        "unit_price": "1124.74",
+        "amount": "5623.70",
+        "tax_rate": "18.00",
+        "tax_amount": "1012.27"
+      },
+      {
+        "description": "Notebook stand",
+        "hsn_sac": "761699",
+        "quantity": 2,
+        "unit_price": "1202.57",
+        "amount": "2405.14",
+        "tax_rate": "18.00",
+        "tax_amount": "432.93"
+      },
+      {
+        "description": "Document tray",
+        "hsn_sac": "392610",
+        "quantity": 5,
+        "unit_price": "754.26",
+        "amount": "3771.30",
+        "tax_rate": "18.00",
+        "tax_amount": "678.83"
+      }
+    ]
+  },
+  {
+    "file": "receipt-0004.scanned.pdf",
+    "document_type": "receipt",
+    "fields": {
+      "vendor": "Yadav Desk Supply",
+      "vendor_gstin": "27JUTCL1618S1Z7",
+      "receipt_number": "RCT-0004",
+      "receipt_date": "2024-05-29",
+      "subtotal": "3667.76",
+      "tax": "660.20",
+      "total": "4327.96",
+      "cgst": "330.10",
+      "sgst": "330.10"
+    },
+    "line_items": [
+      {
+        "description": "USB cable",
+        "hsn_sac": "854442",
+        "quantity": 4,
+        "unit_price": "916.94",
+        "amount": "3667.76",
+        "tax_rate": "18.00",
+        "tax_amount": "660.20"
+      }
+    ]
+  },
+  {
+    "file": "invoice-0005.jpg",
+    "document_type": "invoice",
+    "fields": {
+      "vendor": "Boase Desk Supply",
+      "vendor_gstin": "27HDMCI0341O1ZW",
+      "invoice_number": "INV-0005",
+      "invoice_date": "2025-05-08",
+      "subtotal": "1899.74",
+      "tax": "341.96",
+      "total": "2241.70",
+      "customer": "Patla Office Studio",
+      "customer_gstin": "27VIWCV2553U1ZY",
+      "cgst": "170.98",
+      "sgst": "170.98"
+    },
+    "line_items": [
+      {
+        "description": "USB cable",
+        "hsn_sac": "854442",
+        "quantity": 3,
+        "unit_price": "292.93",
+        "amount": "878.79",
+        "tax_rate": "18.00",
+        "tax_amount": "158.18"
+      },
+      {
+        "description": "Desk organizer",
+        "hsn_sac": "392610",
+        "quantity": 1,
+        "unit_price": "1020.95",
+        "amount": "1020.95",
+        "tax_rate": "18.00",
+        "tax_amount": "183.77"
+      }
+    ]
+  },
+  {
+    "file": "receipt-0006.jpg",
+    "document_type": "receipt",
+    "fields": {
+      "vendor": "Bora Desk Supply",
+      "vendor_gstin": "27FOMCI9283U1Z8",
+      "receipt_number": "RCT-0006",
+      "receipt_date": "2025-06-18",
+      "subtotal": "4822.89",
+      "tax": "868.12",
+      "total": "5691.01",
+      "cgst": "434.06",
+      "sgst": "434.06"
+    },
+    "line_items": [
+      {
+        "description": "Notebook stand",
+        "hsn_sac": "761699",
+        "quantity": 3,
+        "unit_price": "1607.63",
+        "amount": "4822.89",
+        "tax_rate": "18.00",
+        "tax_amount": "868.12"
+      }
+    ]
+  },
+  {
+    "file": "invoice-0007.png",
+    "document_type": "invoice",
+    "fields": {
+      "vendor": "Kanda Desk Supply",
+      "vendor_gstin": "27ZKMCI5030C1ZK",
+      "invoice_number": "INV-0007",
+      "invoice_date": "2024-06-12",
+      "subtotal": "6740.02",
+      "tax": "1213.20",
+      "total": "7953.22",
+      "customer": "Murty Office Studio",
+      "customer_gstin": "29EIECH3767X1ZR",
+      "igst": "1213.20"
+    },
+    "line_items": [
+      {
+        "description": "Desk organizer",
+        "hsn_sac": "392610",
+        "quantity": 4,
+        "unit_price": "1430.68",
+        "amount": "5722.72",
+        "tax_rate": "18.00",
+        "tax_amount": "1030.09"
+      },
+      {
+        "description": "Notebook stand",
+        "hsn_sac": "761699",
+        "quantity": 1,
+        "unit_price": "1017.30",
+        "amount": "1017.30",
+        "tax_rate": "18.00",
+        "tax_amount": "183.11"
+      }
+    ]
+  },
+  {
+    "file": "receipt-0008.png",
+    "document_type": "receipt",
+    "fields": {
+      "vendor": "Yohannan Desk Supply",
+      "vendor_gstin": "27MLHCE4969Q1ZP",
+      "receipt_number": "RCT-0008",
+      "receipt_date": "2025-01-18",
+      "subtotal": "4865.00",
+      "tax": "875.70",
+      "total": "5740.70",
+      "cgst": "437.85",
+      "sgst": "437.85"
+    },
+    "line_items": [
+      {
+        "description": "Notebook stand",
+        "hsn_sac": "761699",
+        "quantity": 5,
+        "unit_price": "973.00",
+        "amount": "4865.00",
+        "tax_rate": "18.00",
+        "tax_amount": "875.70"
+      }
+    ]
+  }
+]
